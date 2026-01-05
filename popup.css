@@ -1,0 +1,466 @@
+/* ===== Base look ===== */
+:root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --ring: rgba(17, 24, 39, 0.06);
+    --shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+    --radius: 16px;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font: 14px system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+    padding: 0;
+    margin: 0;
+}
+
+/* ===== Header ===== */
+.iq-header {
+    padding: 18px 16px 8px;
+    text-align: center;
+}
+
+.iq-brand {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.iq-logo-large {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.iq-name {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.iq-h1 {
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.2;
+    margin: 4px 0;
+}
+
+.iq-sub {
+    color: var(--muted);
+    margin: 0;
+}
+
+/* ===== Tabs ===== */
+.iq-tabbar {
+    display: flex;
+    padding: 0 16px 8px;
+    gap: 4px;
+}
+
+.iq-tab {
+    flex: 1 1 0;
+    border: none;
+    background: transparent;
+    padding: 8px 0;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--muted);
+    transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.iq-tab.active {
+    background: #ffffff;
+    color: #111827;
+    box-shadow: var(--shadow);
+}
+
+/* ===== Main / panes ===== */
+.iq-main {
+    padding: 8px 12px 16px;
+}
+
+.iq-pane {
+    display: none;
+    opacity: 0;
+}
+
+.iq-pane.active {
+    display: block;
+    opacity: 1;
+    animation: iq-pane-in 0.18s ease;
+}
+
+/* simple slide + fade for tab content */
+@keyframes iq-pane-in {
+    from {
+        opacity: 0;
+        transform: translateX(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ===== Card ===== */
+.iq-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 14px;
+    margin-bottom: 12px;
+    border: 1px solid var(--ring);
+}
+
+.iq-card-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.iq-card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: #f3f4f6;
+    box-shadow: inset 0 0 0 1px var(--ring);
+    font-size: 18px;
+}
+
+.iq-card-icon-img img {
+    width: 20px;
+    height: 20px;
+}
+
+.iq-card-title {
+    font-weight: 600;
+}
+
+.iq-card-sub {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 1px;
+}
+
+/* ===== Chips / label picker ===== */
+.iq-chipbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.iq-chip {
+    padding: 6px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    border: 1px solid var(--ring);
+    background: #fff;
+    color: var(--text);
+    transition: all 0.15s ease;
+}
+
+.iq-chip:hover {
+    box-shadow: 0 2px 10px rgba(17, 24, 39, 0.06);
+}
+
+.iq-chip.active {
+    background: #111827;
+    color: #fff;
+    border-color: transparent;
+}
+
+.iq-chip-outline-danger.active {
+    background: #dc3545;
+}
+
+.iq-chip-outline-warning.active {
+    background: #f59f00;
+}
+
+.iq-input {
+    border-radius: 10px !important;
+}
+
+.iq-link {
+    color: #2563eb;
+}
+
+/* ===== Outline buttons ===== */
+.iq-group .btn {
+    border-radius: 10px;
+}
+
+.iq-btn-outline-success {
+    border: 1px solid var(--ring);
+    color: #065f46;
+    background: #ecfdf5;
+}
+
+.iq-btn-outline-info {
+    border: 1px solid var(--ring);
+    color: #075985;
+    background: #e0f2fe;
+}
+
+.iq-btn-outline-dark {
+    border: 1px solid var(--ring);
+    color: #111827;
+    background: #f3f4f6;
+}
+
+.iq-btn-outline-primary {
+    border: 1px solid var(--ring);
+    color: #1d4ed8;
+    background: #eaf1ff;
+}
+
+.iq-btn-outline-success:hover,
+.iq-btn-outline-info:hover,
+.iq-btn-outline-dark:hover,
+.iq-btn-outline-primary:hover {
+    filter: brightness(0.97);
+}
+
+/* ===== Legend ===== */
+.iq-legend {
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    gap: 14px;
+    margin-top: 6px;
+}
+
+/* ===== Live Insights list ===== */
+.iq-suggest {
+    display: grid;
+    gap: 8px;
+}
+
+.iq-suggest-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 999px;
+    background: #f9fafb;
+    border: 1px solid var(--ring);
+    font-size: 12px;
+    color: var(--text);
+}
+
+.iq-suggest-pill-icon {
+    font-size: 15px;
+}
+
+/* ===== Planner list (clickable links) ===== */
+.iq-planner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.iq-plan-card {
+    display: block;
+    text-decoration: none;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--ring);
+    padding: 9px 11px;
+    color: var(--text);
+    transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+.iq-plan-card:hover {
+    box-shadow: 0 8px 22px rgba(17, 24, 39, 0.08);
+    transform: translateY(-1px);
+    background: #f9fafb;
+}
+
+.iq-plan-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.iq-plan-desc {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* ===== Status / toasts ===== */
+.iq-muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.inboxiq-toast {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    z-index: 9999;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 13px;
+    color: #fff;
+    background: #16a34a;
+    box-shadow: var(--shadow);
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.inboxiq-toast.error {
+    background: #dc3545;
+}
+
+.inboxiq-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Standalone subtitle in Planner header (no main title) */
+.iq-card-sub-standalone {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Planner list (cards already spaced via gap) */
+.iq-planner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* a bit more breathing room */
+}
+
+/* Planner cards now have an inner layout with a note icon */
+.iq-plan-card-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+/* Circular planning-note icon inside each card */
+.iq-plan-note-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: #f3f4f6;
+    border: 1px solid var(--ring);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.iq-plan-note-icon-img {
+    width: 16px;
+    height: 16px;
+}
+
+/* Wrap for text inside the planner card */
+.iq-plan-text {
+    display: flex;
+    flex-direction: column;
+}
+
+/* keep existing title/desc styles (just work with new layout) */
+.iq-plan-title {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 2px;
+}
+
+.iq-plan-desc {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+
+/* Standalone subtitle in Planner header */
+.iq-card-sub-standalone {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* Header variant without icon */
+.iq-card-head-plain {
+    display: block;
+    margin-bottom: 6px;
+}
+
+/* Planner list starts with some space, each item is a separate card */
+.iq-planner-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    /* space between cards */
+    margin-top: 6px;
+    /* space between subtitle and first card */
+}
+
+.iq-plan-card {
+    display: block;
+    text-decoration: none;
+    background: #ffffff;
+    border-radius: 12px;
+    border: 1px solid var(--ring);
+    padding: 9px 11px;
+    color: var(--text);
+    transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+}
+
+/* Subtitle above planner cards (not inside a card) */
+.iq-planner-sub {
+    margin: 4px 4px 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.iq-plan-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.iq-plan-meta {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 1px 0 2px;
+}
+
+/* Fixed labels row */
+.iq-chipbar-fixed .iq-chip {
+    cursor: default;
+    opacity: 0.9;
+}
+
+/* Smart-tag chips with removable X */
+.iq-chip.iq-chip-smart {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.iq-chip-remove {
+    margin-left: 4px;
+    font-size: 11px;
+    line-height: 1;
+    color: var(--muted);
+}
+
+.iq-chip-remove:hover {
+    color: #b91c1c;
+}

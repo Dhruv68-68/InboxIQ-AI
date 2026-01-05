@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>InboxIQ</title>
+    <!-- Bootstrap CSS only -->
+    <link rel="stylesheet" href="lib/bootstrap.min.css" />
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+
+    <!-- Brand + greeting -->
+    <header class="iq-header">
+        <div class="iq-brand">
+            <!-- Larger logo, acts as title -->
+            <img src="icons/inboxiq_logo.png" alt="InboxIQ" class="iq-logo-large" />
+        </div>
+        <div class="iq-greet">
+            <h1 class="iq-h1" id="greetTitle">Hi there!</h1>
+            <p class="iq-sub">What would you like to do today?</p>
+        </div>
+    </header
+
+    <!-- Tabs: Labeler / Planner -->
+    <nav class="iq-tabbar" role="tablist" aria-label="InboxIQ modes">
+        <button class="iq-tab active" data-tab="labeler" type="button">Labeler</button>
+        <button class="iq-tab" data-tab="planner" type="button">Planner</button>
+    </nav>
+
+    <main class="iq-main">
+
+        <!-- ============ LABELER ============ -->
+        <section id="labelerPane" class="iq-pane active" aria-label="Labeler">
+
+            <!-- Create / pick labels -->
+            <!-- Selected labels (fixed, not editable) -->
+            <section class="iq-card">
+                <div class="iq-card-head">
+                    <div class="iq-card-icon">🏷️</div>
+                    <div>
+                        <div class="iq-card-title">Selected labels</div>
+                        <div class="iq-card-sub">InboxIQ always uses these priority labels.</div>
+                    </div>
+                </div>
+            
+                <div class="iq-chipbar iq-chipbar-fixed">
+                    <span class="badge rounded-pill bg-danger text-white px-3 py-2">High</span>
+                    <span class="badge rounded-pill bg-warning text-dark px-3 py-2">Mid</span>
+                </div>
+
+            </section>
+            
+            <!-- Smart tags (user-created, removable) -->
+            <section class="iq-card">
+                <div class="iq-card-head">
+                    <div class="iq-card-icon">💡</div>
+                    <div>
+                        <div class="iq-card-title">Create smart tags</div>
+                        <div class="iq-card-sub">Optional custom tags you can add for this run.</div>
+                    </div>
+                    <button id="clearLabels" class="btn btn-link btn-sm ms-auto iq-link" type="button">
+                        Clear
+                    </button>
+                </div>
+            
+                <!-- chips for created smart tags -->
+                <div id="labelBar" class="iq-chipbar">
+                    <!-- popup.js will inject smart-tag chips here -->
+                </div>
+            
+                <div class="input-group input-group-sm">
+                    <input id="customLabel" class="form-control iq-input" placeholder="Custom (e.g., ClientA)" />
+                    <button id="createLabel" class="btn iq-btn-outline-primary" type="button">Create</button>
+                </div>
+            
+            </section>
+
+
+            <!-- Label recent mail -->
+            <section class="iq-card">
+                <div class="iq-card-head">
+                    <div class="iq-card-icon">📬</div>
+                    <div>
+                        <div class="iq-card-title">Label recent mail</div>
+                        <div class="iq-card-sub">We skip messages that already have any Gmail label.</div>
+                    </div>
+                </div>
+
+                <div id="timeWindowGroup" class="btn-group iq-group" role="group">
+                    <button class="btn iq-btn-outline-success" data-hours="3" type="button">Last 3 hours</button>
+                    <button class="btn iq-btn-outline-info" data-hours="8" type="button">Last 8 hours</button>
+                    <button class="btn iq-btn-outline-dark" data-hours="24" type="button">Last 24 hours</button>
+                </div>
+
+                <div class="iq-legend">
+                    <span>🟢 Recent</span><span>🔵 Mid-range</span><span>⚫ Full day</span>
+                </div>
+            </section>
+
+            <!-- Live Insights (stays in Labeler, no calendar push) -->
+            <section class="iq-card">
+                <div class="iq-card-head">
+                    <div class="iq-card-icon">✨</div>
+                    <div>
+                        <div class="iq-card-title">Live insights</div>
+                        <div class="iq-card-sub">Quick insights based on your inbox.</div>
+                    </div>
+                </div>
+
+                <div id="insightsList" class="iq-suggest">
+                    <!-- popup.js fills simple, hover-only insights here -->
+                </div>
+            </section>
+
+            <!-- Batch result summary + details -->
+            <div id="resultArea" class="mt-3" hidden>
+                <div id="resultAlert" class="alert alert-success mb-2 py-2 px-3 d-flex align-items-center" role="alert">
+                    <div class="flex-fill">
+                        <div class="fw-semibold" id="resultSummary">Done.</div>
+                        <div class="small text-muted" id="resultSubline"></div>
+                    </div>
+                    <button class="btn btn-sm btn-outline-secondary ms-2" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#resultDetails" aria-expanded="false" aria-controls="resultDetails">
+                        Details
+                    </button>
+                </div>
+
+                <div class="collapse" id="resultDetails">
+                    <div class="card card-body p-3">
+                        <div class="mb-2">
+                            <div class="fw-medium small mb-1">Labels ensured</div>
+                            <div id="ensuredChips" class="d-flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div class="mb-2">
+                            <div class="fw-medium small mb-1">Labels created this run</div>
+                            <div id="createdChips" class="d-flex flex-wrap gap-2"></div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-sm align-middle mb-0">
+                                <tbody id="statsBody"></tbody>
+                            </table>
+                        </div>
+
+                        <div class="small text-muted mt-2" id="resultFootnote"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PLANNER ============ -->
+        <!-- ============ PLANNER ============ -->
+        <!-- ============ PLANNER ============ -->
+        <section id="plannerPane" class="iq-pane" aria-label="Planner">
+        
+            <!-- Subtitle ABOVE the cards, not inside any card -->
+            <p class="iq-planner-sub">
+                Suggestions you can turn into calendar tasks after a batch run.
+            </p>
+        
+            <!-- Each item becomes its own card below -->
+            <div id="plannerList" class="iq-planner-list">
+                <!-- popup.js injects planner cards as links to Calendar -->
+            </div>
+        </section>
+
+
+
+        <!-- Small status strip -->
+        <div id="statusArea" class="d-none mt-3">
+            <div id="statusAlert" class="alert alert-secondary py-2 px-3 mb-0 small" role="alert"></div>
+        </div>
+
+        <!-- Toast host -->
+        <div id="toastHost"></div>
+    </main>
+
+    <!-- Bootstrap JS (for collapse) -->
+    <script src="lib/bootstrap.bundle.min.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

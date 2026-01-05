@@ -1,0 +1,31 @@
+{
+  "manifest_version": 3,
+  "name": "InboxIQ",
+  "version": "0.6.1",
+  "description": "Slide-in panel (Email Labeler & Planner).",
+  "action": { "default_title": "InboxIQ" },
+  "permissions": ["tabs", "scripting"],
+  "host_permissions": ["<all_urls>", "http://localhost:8000/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/inboxiq_logo.png",
+    "48": "icons/inboxiq_logo.png",
+    "128": "icons/inboxiq_logo.png"
+  },
+  "web_accessible_resources": [{
+    "resources": [
+      "popup.html",
+      "popup.css",
+      "lib/bootstrap.min.css",
+      "icons/inboxiq_logo.png"
+    ],
+    "matches": ["<all_urls>"]
+  }]
+}
